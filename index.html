@@ -1,34 +1,809 @@
-<section id="research-philosophy">
-    <h2>On Research and Curiosity</h2>
 
-    <blockquote style="
-        border-left: 3px solid #286d68;
-        padding: 15px 20px;
-        margin: 20px 0;
-        font-family: Georgia, serif;
-        font-size: 1.15em;
-        font-style: italic;
-        line-height: 1.7;
-    ">
-        “In mathematics the art of proposing a question
-        must be held of higher value than solving it.”
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <footer style="
-            margin-top: 10px;
-            font-size: 0.85em;
+    <meta name="description" content="Sarthak Mishra — Computational phylogenetics and evolutionary genomics at Indiana University Bloomington.">
+
+    <title>Sarthak Mishra | Academic Portfolio</title>
+
+    <style>
+        :root {
+            --background: #f8f9f6;
+            --text: #18354b;
+            --muted: #52656e;
+            --accent: #286d68;
+            --border: #d6e1dc;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--accent);
+            text-underline-offset: 4px;
+        }
+
+        a:hover {
+            text-decoration-thickness: 2px;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav, main, .site-footer {
+            max-width: 1050px;
+            margin: auto;
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 70px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .brand {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Homepage introduction */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            align-items: center;
+            gap: 48px;
+            padding: 85px 0 65px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1, h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin: 0 0 25px;
+        }
+
+        h3 {
+            font-size: 19px;
+            line-height: 1.4;
+            margin: 0 0 8px;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #e2ece8;
+        }
+
+        .primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .primary:hover {
+            background: #205954;
+        }
+
+        .tree {
+            width: 100%;
+            height: auto;
+        }
+
+        /* General sections */
+
+        section {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Research philosophy */
+
+        .philosophy {
+            max-width: 850px;
+        }
+
+        .philosophy blockquote {
+            margin: 0 0 24px;
+            padding: 8px 0 8px 24px;
+            border-left: 3px solid var(--accent);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .philosophy cite {
+            display: block;
+            margin-top: 12px;
+            font-family: system-ui, sans-serif;
+            font-size: 14px;
             font-style: normal;
-            opacity: 0.75;
-        ">
-            — Georg Cantor
-        </footer>
-    </blockquote>
+            color: var(--muted);
+        }
 
-    <p style="line-height: 1.8;">
-        I think curiosity has always been at the heart
-        of research. Perhaps, in the age of AI, we are
-        moving back toward a more fundamental form of
-        scientific inquiry—driven by curiosity, unstructured
-        exploration, and the freedom to ask questions
-        without necessarily knowing where they might lead.
-    </p>
-</section>
+        .philosophy p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* Research and software cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            padding: 22px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .card a {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Publications */
+
+        .paper {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .paper:last-of-type {
+            border-bottom: none;
+        }
+
+        .meta {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .paper a {
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 16px;
+        }
+
+        /* Footer */
+
+        .site-footer {
+            padding-top: 28px;
+            padding-bottom: 28px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 680px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 45px 0;
+                gap: 20px;
+            }
+
+            .tree {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .philosophy blockquote {
+                font-size: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <nav aria-label="Main navigation">
+
+            <a class="brand" href="#">SM.</a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#research">Research</a>
+                <a href="#publications">Publications</a>
+                <a href="#software">Software</a>
+                <a href="#cv">CV</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Homepage introduction -->
+
+        <div class="hero">
+
+            <div>
+                <div class="eyebrow">
+                    Computational Phylogenetics
+                </div>
+
+                <h1>Sarthak Mishra</h1>
+
+                <p>
+                    <strong>Ph.D. Candidate in Computer Science</strong>
+                    <br>
+                    <a href="https://hahnlab.github.io/">
+                        Hahn Lab
+                    </a>
+                    · Indiana University Bloomington
+                </p>
+
+                <p class="muted">
+                    Developing computational and statistical methods
+                    to understand the evolutionary history of
+                    genomes and species.
+                </p>
+
+                <div class="buttons">
+
+                    <a class="button primary"
+                       href="https://scholar.google.com/citations?user=TfLLUFoAAAAJ&amp;hl=en"
+                       target="_blank"
+                       rel="noopener">
+                        Google Scholar
+                    </a>
+
+                    <a class="button"
+                       href="https://github.com/smishra677"
+                       target="_blank"
+                       rel="noopener">
+                        GitHub
+                    </a>
+
+                    <a class="button"
+                       href="mailto:samishr@iu.edu">
+                        Email
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Decorative phylogenetic tree -->
+
+            <svg class="tree"
+                 viewBox="0 0 220 250"
+                 role="img"
+                 aria-label="Stylized phylogenetic tree">
+
+                <g fill="none"
+                   stroke="#286d68"
+                   stroke-width="2.5"
+                   stroke-linecap="round">
+
+                    <path d="
+                        M12 125 H45
+                        V58 H90
+                        V24 H200
+                        M90 58 V82 H200
+                        M45 125 V187 H90
+                        V140 H140
+                        V115 H200
+                        M140 140 V163 H200
+                        M90 187 V225 H200
+                    "/>
+
+                    <path d="M125 82 Q180 100 140 140"
+                          stroke="#b57c45"
+                          stroke-dasharray="5 6"/>
+
+                </g>
+
+                <g fill="#286d68">
+                    <circle cx="200" cy="24" r="5"/>
+                    <circle cx="200" cy="82" r="5"/>
+                    <circle cx="200" cy="115" r="5"/>
+                    <circle cx="200" cy="163" r="5"/>
+                    <circle cx="200" cy="225" r="5"/>
+                </g>
+
+            </svg>
+
+        </div>
+
+        <!-- About -->
+
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <p>
+                I am a Ph.D. candidate in Computer Science at
+                Indiana University Bloomington, working in the
+                Hahn Lab. My research focuses on algorithmic
+                and statistical approaches to phylogenetics,
+                with an emphasis on understanding discordance
+                between gene trees and species trees.
+            </p>
+
+            <p>
+                I develop models and open-source computational
+                tools to investigate gene duplication and loss,
+                incomplete lineage sorting, introgression,
+                and recombination.
+            </p>
+
+        </section>
+
+        <!-- Research philosophy -->
+
+        <section id="philosophy" class="philosophy">
+
+            <h2>On Research and Curiosity</h2>
+
+            <blockquote>
+                “In mathematics the art of proposing a question
+                must be held of higher value than solving it.”
+
+                <cite>— Georg Cantor</cite>
+            </blockquote>
+
+            <p>
+                I think curiosity has always been at the heart
+                of research. Perhaps, in the age of AI, we are
+                moving back toward a more fundamental form of
+                scientific inquiry—driven by curiosity, unstructured
+                exploration, and the freedom to ask questions
+                without necessarily knowing where they might lead.
+            </p>
+
+        </section>
+
+        <!-- Research interests -->
+
+        <section id="research">
+
+            <h2>Research Interests</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Gene Tree–Species Tree Reconciliation</h3>
+
+                    <p>
+                        Understanding discordant evolutionary
+                        histories through computational
+                        reconciliation.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Evolutionary Modeling</h3>
+
+                    <p>
+                        Modeling gene duplication, loss, and
+                        coalescence to characterize the
+                        distribution of gene tree topologies.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Introgression</h3>
+
+                    <p>
+                        Developing computational methods for
+                        detecting gene flow and inferring its
+                        direction using phylogenomic data.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Population Genetics</h3>
+
+                    <p>
+                        Estimating recombination rates from
+                        allele frequency information.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Publications -->
+
+        <section id="publications">
+
+            <h2>Selected Publications &amp; Preprints</h2>
+
+            <p class="muted">
+                For my complete publication record, please visit
+                <a href="https://scholar.google.com/citations?user=TfLLUFoAAAAJ&amp;hl=en"
+                   target="_blank"
+                   rel="noopener">
+                    Google Scholar
+                </a>.
+            </p>
+
+            <article class="paper">
+
+                <div class="meta">2026 · Preprint</div>
+
+                <h3>
+                    New approaches to detecting and
+                    characterizing introgression in
+                    large species trees
+                </h3>
+
+                <p class="muted">
+                    <strong>Sarthak R. Mishra</strong>,
+                    Laia Pomar-Pallarès, Robert Lanfear,
+                    Matthew W. Hahn
+                </p>
+
+                <a href="https://doi.org/10.64898/2026.05.30.728990"
+                   target="_blank"
+                   rel="noopener">
+                    Paper ↗
+                </a>
+
+                <a href="https://github.com/smishra677/DAFT"
+                   target="_blank"
+                   rel="noopener">
+                    Code ↗
+                </a>
+
+            </article>
+
+            <article class="paper">
+
+                <div class="meta">Genetics</div>
+
+                <h3>
+                    Estimating recombination using only
+                    the allele frequency spectrum
+                </h3>
+
+                <a href="https://pubmed.ncbi.nlm.nih.gov/40472340/"
+                   target="_blank"
+                   rel="noopener">
+                    Paper ↗
+                </a>
+
+                <a href="https://github.com/smishra677/NoDEAR"
+                   target="_blank"
+                   rel="noopener">
+                    Code ↗
+                </a>
+
+            </article>
+
+            <article class="paper">
+
+                <div class="meta">2023 · Preprint</div>
+
+                <h3>
+                    reconcILS: A gene tree-species tree
+                    reconciliation algorithm that allows
+                    for incomplete lineage sorting
+                </h3>
+
+                <p class="muted">
+                    <strong>Sarthak Mishra</strong>,
+                    Megan L. Smith, Matthew W. Hahn
+                </p>
+
+                <a href="https://doi.org/10.1101/2023.11.03.565544"
+                   target="_blank"
+                   rel="noopener">
+                    Preprint ↗
+                </a>
+
+                <a href="https://github.com/smishra677/reconcILS"
+                   target="_blank"
+                   rel="noopener">
+                    Code ↗
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- Research software -->
+
+        <section id="software">
+
+            <h2>Research Software</h2>
+
+            <p class="muted">
+                Open-source computational tools and
+                implementations developed as part of my research.
+            </p>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <div class="meta">Introgression</div>
+
+                    <h3>DAFT</h3>
+
+                    <p>
+                        Computational tools for detecting
+                        and characterizing introgression
+                        in species trees.
+                    </p>
+
+                    <a href="https://github.com/smishra677/DAFT"
+                       target="_blank"
+                       rel="noopener">
+                        GitHub Repository ↗
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="meta">Reconciliation</div>
+
+                    <h3>reconcILS</h3>
+
+                    <p>
+                        Gene tree–species tree reconciliation
+                        allowing for incomplete lineage sorting.
+                    </p>
+
+                    <a href="https://github.com/smishra677/reconcILS"
+                       target="_blank"
+                       rel="noopener">
+                        GitHub Repository ↗
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="meta">Population Genetics</div>
+
+                    <h3>NoDEAR</h3>
+
+                    <p>
+                        Estimation of recombination using
+                        allele frequency information.
+                    </p>
+
+                    <a href="https://github.com/smishra677/NoDEAR"
+                       target="_blank"
+                       rel="noopener">
+                        GitHub Repository ↗
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="meta">Evolutionary Models</div>
+
+                    <h3>Gene Tree Topology Distributions</h3>
+
+                    <p>
+                        Computational investigations of gene
+                        tree topology distributions under
+                        duplication, loss, and coalescence.
+                    </p>
+
+                    <a href="https://github.com/smishra677/Distribution-of-Gene-Tree-Topologies-with-Duplication-Loss-and-Coalescence"
+                       target="_blank"
+                       rel="noopener">
+                        GitHub Repository ↗
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Curriculum vitae -->
+
+        <section id="cv">
+
+            <h2>Curriculum Vitae</h2>
+
+            <p>
+                For a copy of my academic CV, please
+                <a href="mailto:samishr@iu.edu?subject=CV%20request">
+                    contact me by email
+                </a>.
+            </p>
+
+            <!--
+                Once you upload your CV as cv.pdf,
+                replace the paragraph above with:
+
+                <a class="button" href="cv.pdf" target="_blank">
+                    Download CV (PDF)
+                </a>
+            -->
+
+        </section>
+
+        <!-- Contact -->
+
+        <section id="contact">
+
+            <h2>Contact</h2>
+
+            <p>
+                I am always happy to discuss research ideas,
+                computational approaches to evolutionary
+                biology, and potential collaborations.
+            </p>
+
+            <p>
+                Department of Computer Science
+                <br>
+                Indiana University Bloomington
+                <br>
+                Bloomington, Indiana, USA
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+
+                <a href="mailto:samishr@iu.edu">
+                    samishr@iu.edu
+                </a>
+            </p>
+
+            <div class="buttons">
+
+                <a class="button"
+                   href="https://github.com/smishra677"
+                   target="_blank"
+                   rel="noopener">
+                    GitHub
+                </a>
+
+                <a class="button"
+                   href="https://scholar.google.com/citations?user=TfLLUFoAAAAJ&amp;hl=en"
+                   target="_blank"
+                   rel="noopener">
+                    Google Scholar
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+        &copy; Sarthak Mishra
+        · Indiana University Bloomington
+    </footer>
+
+</body>
+</html>
